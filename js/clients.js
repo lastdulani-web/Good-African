@@ -1,7 +1,7 @@
 // Client records, order totals/balances, and WhatsApp reminders for Good African
-import { uiState, getClients, recordEvent } from './storage.js';
+import { uiState, getClients, getLists, recordEvent } from './storage.js';
 import { getOrders } from './sales.js';
-import { formatRand, getLists } from './ui.js';
+import { formatRand } from './ui.js';
 
 export function formatWhatsAppNumber(rawPhone) {
   const digits = String(rawPhone || '').replace(/\D/g, '');
