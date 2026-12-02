@@ -1,16 +1,18 @@
 // Syncs offline event logs with Google Apps Script and updates header status icon
 import { state, saveState, parseJsonSafe } from './storage.js';
 import { icons, makeHeaderIcon } from './ui.js';
-
-const STATUS_MAP = {
-  'This device only': [icons.device, 'Saved on this device only'],
-  'Offline, saved here': [icons.offline, 'Offline, saved on this device'],
-  'Syncing…': [icons.sync, 'Syncing'],
-  Synced: [icons.cloudOk, 'Synced']
-};
+function getStatusMap() {
+  return {
+    'This device only': [icons.device, 'Saved on this device only'],
+    'Offline, saved here': [icons.offline, 'Offline, saved on this device'],
+    'Syncing…': [icons.sync, 'Syncing'],
+    Synced: [icons.cloudOk, 'Synced']
+  };
+}
 
 export function setSyncStatus(label) {
-  const [svgPath, titleText] = STATUS_MAP[label] || [icons.cloudOk, label];
+  const statusMap = getStatusMap();
+  const [svgPath, titleText] = statusMap[label] || [icons.cloudOk, label];
   const el = document.querySelector('#sync-status');
   if (!el) return;
   el.innerHTML = makeHeaderIcon(svgPath);
